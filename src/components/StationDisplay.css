@@ -1,0 +1,131 @@
+.station-display {
+  width: 100%;
+}
+
+.display-box {
+  width: 100%;
+  background: #f9f9f9;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.display-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.station-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.5px;
+}
+
+.station-info {
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.country {
+  text-transform: uppercase;
+}
+
+.separator {
+  color: #999;
+}
+
+.bitrate {
+  font-weight: 500;
+}
+
+.no-info {
+  color: #999;
+  font-style: italic;
+}
+
+.status-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 60px;
+}
+
+.status-indicator.playing {
+  animation: glow 1.5s ease-in-out infinite;
+}
+
+.pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #000;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-text {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    color: #000;
+  }
+  50% {
+    color: #333;
+  }
+}
+
+@media (max-width: 480px) {
+  .display-box {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .station-name {
+    font-size: 16px;
+  }
+
+  .station-info {
+    font-size: 11px;
+  }
+
+  .status-indicator {
+    min-width: 50px;
+  }
+
+  .pulse {
+    width: 10px;
+    height: 10px;
+  }
+
+  .status-text {
+    font-size: 9px;
+  }
+}
